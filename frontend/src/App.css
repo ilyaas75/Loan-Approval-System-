@@ -1,0 +1,693 @@
+/* Layout-ka guud: sidebar bidix iyo content-ka main-ka. */
+.app-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+/* Sidebar-ka navigation-ka iyo brand-ka LoanFlow. */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 28px;
+  background: rgba(12, 22, 54, 0.86);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(22px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Links iyo buttons waxay wadaagaan reset-kan si style-ku u simmo. */
+.brand,
+.nav-link,
+.ghost-button,
+.primary-button,
+.secondary-button,
+.success-button,
+.danger-button {
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  font: inherit;
+}
+
+/* Brand styles: logo-ga yar iyo magaca app-ka. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #2dd4bf, #6366f1);
+  box-shadow: 0 20px 45px rgba(45, 212, 191, 0.25);
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand small,
+.muted {
+  color: var(--muted);
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 10px;
+}
+
+.nav-link,
+.ghost-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #dbeafe;
+  border-radius: 16px;
+  padding: 13px 14px;
+  background: transparent;
+  transition: 0.2s ease;
+}
+
+.nav-link:hover,
+.ghost-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.logout {
+  margin-top: auto;
+}
+
+/* Main content spacing: wuxuu dashboard-ka siinayaa neef iyo kala fogaansho. */
+.main {
+  padding: 48px;
+}
+
+/* Topbar iyo section titles: header-ka page kasta. */
+.topbar,
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.topbar h1,
+.topbar p,
+.section-title h2,
+.hero-copy h2,
+.panel h2,
+.panel h3 {
+  margin: 0;
+}
+
+.topbar h1 {
+  font-size: clamp(30px, 4vw, 52px);
+  color: #fff;
+  letter-spacing: -0.05em;
+}
+
+.eyebrow {
+  color: #67e8f9;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.user-pill,
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 9px 14px;
+  color: #e0f2fe;
+  background: rgba(14, 165, 233, 0.16);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  text-transform: capitalize;
+}
+
+/* Hero section: bogga hore ee marketing/intro-ga system-ka. */
+.hero-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* Glass cards: cards-ka waaweyn ee UI-ga modern-ka ah. */
+.hero-copy,
+.hero-card,
+.panel,
+.metric-card,
+.feature-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(240, 249, 255, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 24px 80px rgba(2, 8, 23, 0.16);
+  border-radius: 32px;
+}
+
+.hero-copy {
+  padding: clamp(30px, 5vw, 58px);
+}
+
+.hero-copy h2 {
+  max-width: 780px;
+  margin-top: 22px;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 0.92;
+  letter-spacing: -0.07em;
+  color: #071330;
+}
+
+.hero-copy p {
+  max-width: 680px;
+  margin: 24px 0 0;
+  font-size: 18px;
+  color: #536179;
+}
+
+.hero-actions,
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* Buttons: primary, secondary, success, iyo danger actions. */
+.primary-button,
+.secondary-button,
+.success-button,
+.danger-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  padding: 13px 18px;
+  font-weight: 800;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-button {
+  color: #fff;
+  background: linear-gradient(135deg, #0f766e, #2563eb);
+  box-shadow: 0 18px 35px rgba(37, 99, 235, 0.28);
+}
+
+.secondary-button {
+  color: #0f172a;
+  background: #e0f2fe;
+}
+
+.success-button {
+  color: #064e3b;
+  background: #bbf7d0;
+}
+
+.danger-button {
+  color: #7f1d1d;
+  background: #fecaca;
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.success-button:hover,
+.danger-button:hover {
+  transform: translateY(-2px);
+}
+
+.small {
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.full {
+  width: 100%;
+}
+
+.hero-card {
+  min-height: 430px;
+  padding: 30px;
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(45, 212, 191, 0.35), transparent 35%),
+    linear-gradient(145deg, #101b3c, #172554);
+  color: #fff;
+}
+
+.approval-ring {
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  background: conic-gradient(from 180deg, #2dd4bf, #60a5fa, #a78bfa, #2dd4bf);
+  box-shadow: inset 0 0 0 22px rgba(15, 23, 42, 0.9);
+}
+
+.approval-ring strong {
+  font-size: 52px;
+  letter-spacing: -0.05em;
+}
+
+.mini-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 20px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mini-stat.accent {
+  background: rgba(45, 212, 191, 0.18);
+}
+
+/* Grid groups: feature cards, metrics, content, auth, iyo forms. */
+.feature-grid,
+.metrics,
+.content-grid,
+.auth-layout,
+.form-grid {
+  display: grid;
+  gap: 28px;
+}
+
+.feature-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 28px;
+}
+
+.feature-card,
+.metric-card,
+.panel {
+  padding: 32px;
+}
+
+.feature-card svg,
+.metric-card svg {
+  color: #2563eb;
+}
+
+.feature-card h3,
+.metric-card strong {
+  color: #0f172a;
+}
+
+.feature-card p {
+  color: #64748b;
+}
+
+/* Dashboard metric cards: tirakoobka kore ee dashboards-ka. */
+.metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 32px;
+}
+
+.metric-card {
+  display: grid;
+  gap: 18px;
+  min-height: 150px;
+}
+
+.metric-card span {
+  color: #64748b;
+}
+
+.metric-card strong {
+  font-size: 30px;
+}
+
+.metric-card.green svg {
+  color: #059669;
+}
+
+.metric-card.gold svg {
+  color: #d97706;
+}
+
+.metric-card.purple svg {
+  color: #7c3aed;
+}
+
+.metric-card.red svg {
+  color: #dc2626;
+}
+
+/* Content grids: panels-ka dashboard-ka iyo auth layout-ka. */
+.content-grid {
+  grid-template-columns: 2fr 1fr;
+  margin-top: 28px;
+}
+
+.span-2 {
+  min-width: 0;
+}
+
+.auth-layout {
+  grid-template-columns: minmax(320px, 520px) minmax(280px, 380px);
+  align-items: start;
+}
+
+.auth-card,
+.wide-form {
+  display: grid;
+  gap: 16px;
+}
+
+.wide-form {
+  max-width: 980px;
+}
+
+.form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Forms: inputs, selects, iyo textarea styles. */
+label {
+  display: grid;
+  gap: 8px;
+  color: #334155;
+  font-weight: 800;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  padding: 13px 14px;
+  color: #0f172a;
+  background: #f8fafc;
+  font: inherit;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.18);
+}
+
+.demo-card {
+  display: grid;
+  gap: 14px;
+}
+
+.demo-login {
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  background: #f8fafc;
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.demo-login span,
+.demo-login strong {
+  display: block;
+}
+
+.demo-login span {
+  color: #64748b;
+}
+
+.demo-login strong {
+  color: #0f172a;
+}
+
+/* Tables: repayment iyo loan lists. */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+th {
+  color: #64748b;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Status badges: midabyo kala duwan status kasta. */
+.status {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 900;
+  color: #334155;
+  background: #e2e8f0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status.approved,
+.status.paid,
+.status.disbursed,
+.status.verified {
+  color: #065f46;
+  background: #d1fae5;
+}
+
+.status.pending,
+.status.under_review,
+.status.partial {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.status.rejected,
+.status.defaulted,
+.status.overdue,
+.status.rejected {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+/* Workflow metadata: documents, reviews, decisions, iyo status history. */
+.info-strip,
+.workflow-meta,
+.document-list,
+.status-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.info-strip {
+  align-items: center;
+  border-radius: 18px;
+  padding: 16px;
+  color: #0f172a;
+  background: #ecfeff;
+  border: 1px solid #a5f3fc;
+}
+
+.info-strip span,
+.workflow-meta span,
+.status-timeline span {
+  color: #64748b;
+}
+
+.workflow-meta span {
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.document-list {
+  display: grid;
+}
+
+.document-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border-radius: 16px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+}
+
+.document-chip > span:first-child {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.status-timeline {
+  border-left: 3px solid #bfdbfe;
+  padding-left: 14px;
+}
+
+/* Application review cards iyo notifications list spacing. */
+.loan-cards,
+.notification-list {
+  display: grid;
+  gap: 22px;
+}
+
+.review-card,
+.notification,
+.empty-state,
+.error-box {
+  border-radius: 22px;
+  padding: 24px;
+}
+
+/* Review card: card-ka application kasta ee admin/officer arko. */
+.review-card {
+  display: grid;
+  gap: 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.review-card > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.review-card p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.review-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.review-main strong {
+  font-size: 26px;
+  color: #0f172a;
+}
+
+/* Notifications: fariimaha user-ka iyo unread state-ka. */
+.notification {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.notification.unread {
+  background: #ecfeff;
+  border-color: #67e8f9;
+}
+
+.notification strong {
+  color: #0f172a;
+}
+
+.notification p {
+  margin: 6px 0 0;
+  color: #64748b;
+}
+
+/* Empty iyo error states: marka data maqan tahay ama qalad dhaco. */
+.empty-state {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #64748b;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+}
+
+.error-box {
+  color: #991b1b;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.center {
+  text-align: center;
+}
+
+.compact {
+  margin-bottom: 14px;
+}
+
+/* Responsive design: tablet iyo mobile screen sizes. */
+@media (max-width: 1100px) {
+  .app-shell,
+  .hero-section,
+  .content-grid,
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .metrics,
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .main,
+  .sidebar {
+    padding: 20px;
+  }
+
+  .metrics,
+  .feature-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar,
+  .section-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

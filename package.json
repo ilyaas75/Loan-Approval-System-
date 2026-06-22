@@ -1,0 +1,15 @@
+{
+  "name": "loan",
+  "version": "1.0.0",
+  "description": "Web-based loan approval and tracking system for banking institutions.",
+  "private": true,
+  "scripts": {
+    "backend": "npm run dev --prefix backend",
+    "frontend": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "start": "npm run start --prefix backend"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
